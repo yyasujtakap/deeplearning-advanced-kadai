@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="jp">
+<head>
+  <meta charset="UTF-8">
+  <title>画像判定アプリ</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+      background-color: #f5f5f5;
+    }
+    .container {
+      background-color: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #333;
+      text-align: center;
+    }
+    form {
+      margin: 20px 0;
+      padding: 20px;
+      border: 2px dashed #ddd;
+      border-radius: 5px;
+      text-align: center;
+    }
+    button {
+      background-color: #4CAF50;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    .result {
+      margin: 20px 0;
+      padding: 20px;
+      border-radius: 5px;
+      text-align: center;
+    }
+    .probabilities {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🔍 VGG16による画像分類アプリ 🔍</h2>
+    
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <input id="img_data" type="hidden" name="img_data" />
+      <img id="preview" style="display: none; max-width: 300px; margin: 20px 0; border: 2px solid #ddd; border-radius: 5px;" />
+      <button type="submit">判定する</button>
+    </form>
+
+    {% if prediction %}
+      <div id="prediction" class="result" style="background-color: #e8f5e8; border: 2px solid #4CAF50;">
+        <h2>🎯 判定結果</h2>
+        <p style="font-size: 20px; font-weight: bold; margin-bottom: 10px;">
+          予測: <strong>{{ prediction }}</strong> (信頼度: {{ confidence }})
+        </p>
+        {% if img_data %}
+          <img src="{{ img_data }}" style="max-width: 300px; margin: 20px 0; border: 2px solid #ddd; border-radius: 5px;" />
+        {% endif %}
+        
+        <div class="probabilities">
+          <h3>📊 上位5つの予測結果:</h3>
+          <table style="margin: 0 auto; border-collapse: collapse; width: 100%; max-width: 500px;">
+            <thead>
+              <tr style="background-color: #f8f9fa;">
+                <th style="padding: 10px; border: 1px solid #ddd; text-align: center;">順位</th>
+                <th style="padding: 10px; border: 1px solid #ddd; text-align: left;">カテゴリ</th>
+                <th style="padding: 10px; border: 1px solid #ddd; text-align: center;">確率</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for result in results %}
+              <tr>
+                <td style="padding: 8px; border: 1px solid #ddd; text-align: center; font-weight: bold;">{{ result.rank }}</td>
+                <td style="padding: 8px; border: 1px solid #ddd;">{{ result.label }}</td>
+                <td style="padding: 8px; border: 1px solid #ddd; text-align: center;">{{ result.score }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script>
+    $(function() {
+      $('#id_image').on('change', function() {
+        var reader = new FileReader();
+        reader.onload = function () {
+          $("#preview").attr('src', reader.result);
+          $("#preview").show();
+          $("#img_data").val(reader.result);
+        }
+        reader.readAsDataURL(this.files[0]);
+        $("#prediction").hide();
+      });
+    });
+  </script>
+</body>
+</html>

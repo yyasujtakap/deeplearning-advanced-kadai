@@ -1,0 +1,38 @@
+Watching for file changes with StatReloader
+2025-09-22 15:45:14.672981: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[22/Sep/2025 15:45:29] "GET / HTTP/1.1" 200 2305
+[22/Sep/2025 15:45:39] "POST / HTTP/1.1" 200 189914
+[22/Sep/2025 15:45:48] "POST / HTTP/1.1" 200 112783
+[22/Sep/2025 15:45:56] "POST / HTTP/1.1" 200 189914
+[22/Sep/2025 15:46:07] "POST / HTTP/1.1" 200 218857
+Performing system checks...
+
+System check identified no issues (0 silenced).
+September 22, 2025 - 15:45:17
+Django version 5.2.6, using settings 'catordog.settings'
+Starting development server at http://127.0.0.1:8000/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+VGG16モデル読み込み開始...
+VGG16モデル読み込み完了
+予測実行中...
+予測完了
+結果デコード完了
+VGG16モデル読み込み開始...
+VGG16モデル読み込み完了
+予測実行中...
+予測完了
+結果デコード完了
+VGG16モデル読み込み開始...
+VGG16モデル読み込み完了
+予測実行中...
+予測完了
+結果デコード完了
+VGG16モデル読み込み開始...
+VGG16モデル読み込み完了
+予測実行中...
+予測完了
+結果デコード完了

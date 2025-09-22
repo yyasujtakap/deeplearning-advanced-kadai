@@ -1,0 +1,20 @@
+2025-09-22 16:05:27.274510: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+Internal Server Error: /
+Traceback (most recent call last):
+  File "/Users/yabeyasutaka/Desktop/ai-app/venv/lib/python3.11/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yabeyasutaka/Desktop/ai-app/venv/lib/python3.11/site-packages/django/core/handlers/base.py", line 204, in _get_response
+    self.check_response(response, callback)
+  File "/Users/yabeyasutaka/Desktop/ai-app/venv/lib/python3.11/site-packages/django/core/handlers/base.py", line 332, in check_response
+    raise ValueError(
+ValueError: The view prediction.views.predict didn't return an HttpResponse object. It returned None instead.
+[22/Sep/2025 16:05:49] "HEAD / HTTP/1.1" 500 0
+[22/Sep/2025 16:06:05] "GET / HTTP/1.1" 200 2305
+Not Found: /favicon.ico
+[22/Sep/2025 16:06:05] "GET /favicon.ico HTTP/1.1" 404 2369
+WARNING:absl:No training configuration found in the save file, so the model was *not* compiled. Compile it manually.
+[22/Sep/2025 16:06:15] "POST / HTTP/1.1" 200 189914
+[22/Sep/2025 16:06:21] "POST / HTTP/1.1" 200 218857
+[22/Sep/2025 16:06:31] "POST / HTTP/1.1" 200 189914
